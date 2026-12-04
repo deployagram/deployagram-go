@@ -1,20 +1,20 @@
-go 1.26.0
+go 1.26.10
 
 use (
 	./api
-	./logger-client
+	./callrecorder
 	./core
 	./environment
-	./gotest
 	./ginkgo
-	./godog
 	./gock
+	./godog
 	./gomock
-	./callrecorder
+	./gotest
 	./httpmock
-	./kafka-stack
+	./kafka-confluent
 	./kafka-franzgo
 	./kafka-kafkago
 	./kafka-sarama
-	./kafka-confluent
+	./kafka-stack
+	./logger-client
 )
