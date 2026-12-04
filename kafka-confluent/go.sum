@@ -1,0 +1,6 @@
+github.com/confluentinc/confluent-kafka-go/v2 v2.16.1 h1:/ijZ+cEblgBZFkqNbcZL28MPb7QftY/c6EpRjda9vOQ=
+github.com/confluentinc/confluent-kafka-go/v2 v2.16.1/go.mod h1:+UyluWSsEYBJE8L5ocILZIxL5sd6h+4DdEvi1qkFYO4=
+github.com/deployagram/deployagram-go/api v0.1.0 h1:+LjUFUMMXRpr3HEYgCWP96D75TvD/PNIdFfAWQwmgEQ=
+github.com/deployagram/deployagram-go/api v0.1.0/go.mod h1:FUTvWcHiWMR/YQVCI2uf0Ikqm8NhKOSaiJSfOWuF66w=
+github.com/deployagram/deployagram-go/logger-client v0.1.0 h1:uVf7Opik9mAK4FadY7rY7PSUyQEHKqy0LsKrKdvtTt4=
+github.com/deployagram/deployagram-go/logger-client v0.1.0/go.mod h1:9B+4XoXKRjhXJqdDe4xJfQmO+/F/3BxRMWVFANkIiVc=
