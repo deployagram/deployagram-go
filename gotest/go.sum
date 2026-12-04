@@ -1,0 +1,8 @@
+github.com/deployagram/deployagram-go/api v0.1.0 h1:+LjUFUMMXRpr3HEYgCWP96D75TvD/PNIdFfAWQwmgEQ=
+github.com/deployagram/deployagram-go/api v0.1.0/go.mod h1:FUTvWcHiWMR/YQVCI2uf0Ikqm8NhKOSaiJSfOWuF66w=
+github.com/deployagram/deployagram-go/core v0.1.0 h1:ZH/pTkHS9eO3jpPrzdVYN84Juij26tyhf0nFT8hp6xY=
+github.com/deployagram/deployagram-go/core v0.1.0/go.mod h1:7nRP8LfidE9k3XeMWKTidLTzOLBdCspd++oCj2gLaHQ=
+github.com/deployagram/deployagram-go/environment v0.1.0 h1:a79XiRvRutLoE+urX3uPCzSMsWYgGZPcVCbMjxl+oQs=
+github.com/deployagram/deployagram-go/environment v0.1.0/go.mod h1:YJpyhaKeaYJ5/NKGpExWKbODhKPbLpK9rhhVp76Obw0=
+github.com/deployagram/deployagram-go/logger-client v0.1.0 h1:uVf7Opik9mAK4FadY7rY7PSUyQEHKqy0LsKrKdvtTt4=
+github.com/deployagram/deployagram-go/logger-client v0.1.0/go.mod h1:9B+4XoXKRjhXJqdDe4xJfQmO+/F/3BxRMWVFANkIiVc=
