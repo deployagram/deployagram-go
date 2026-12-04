@@ -1,0 +1,24 @@
+module github.com/deployagram/deployagram-go/ginkgo
+
+go 1.26.0
+
+require (
+	github.com/deployagram/deployagram-go/core v0.1.0
+	github.com/deployagram/deployagram-go/gotest v0.1.0
+	github.com/onsi/ginkgo/v2 v2.34.0
+)
+
+require (
+	github.com/Masterminds/semver/v3 v3.4.0 // indirect
+	github.com/deployagram/deployagram-go/api v0.1.0 // indirect
+	github.com/deployagram/deployagram-go/environment v0.1.0 // indirect
+	github.com/deployagram/deployagram-go/logger-client v0.1.0 // indirect
+	github.com/go-logr/logr v1.4.3 // indirect
+	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
+	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
+	github.com/onsi/gomega v1.44.0 // indirect
+	golang.org/x/mod v0.36.0 // indirect
+	golang.org/x/sync v0.21.0 // indirect
+	golang.org/x/sys v0.46.0 // indirect
+	golang.org/x/tools v0.45.0 // indirect
+)
