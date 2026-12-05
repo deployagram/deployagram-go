@@ -181,11 +181,18 @@ func (e *Environment) resolveProxy(ctx context.Context, opts Options, getenv fun
 		}
 		return rawURL, nil
 	}
-	if _, rawURL, ok := findRunning(ctx, image); ok {
-		if err := waitUntilReachable(ctx, rawURL, timeout); err != nil {
+	candidates, err := runningContainers(ctx, image)
+	if err != nil {
+		return "", err
+	}
+	if reuse, ok := chooseRunningProxy(candidates); ok {
+		if err := waitUntilReachable(ctx, reuse.url, timeout); err != nil {
 			return "", fmt.Errorf("proxy container did not answer: %w", err)
 		}
-		return rawURL, nil
+		return reuse.url, nil
+	}
+	if len(candidates) > 1 {
+		fmt.Fprintf(os.Stderr, "deployagram: %d Proxy containers are running, so this run starts its own\n", len(candidates))
 	}
 	licence, key, err := licenceSettings(opts, getenv)
 	if err != nil {
@@ -317,6 +324,41 @@ func ensureNetwork(ctx context.Context) error {
 	}
 	_, err := docker(ctx, nil, "network", "create", Network)
 	return err
+}
+
+// runningContainer is a running container whose image matched, and its address on this machine.
+type runningContainer struct {
+	id  string
+	url string
+}
+
+// chooseRunningProxy reuses a Proxy only when exactly one is running. With none, or several, the caller
+// starts its own: several could each point at a different Collector, so none can be trusted.
+func chooseRunningProxy(candidates []runningContainer) (runningContainer, bool) {
+	if len(candidates) != 1 {
+		return runningContainer{}, false
+	}
+	return candidates[0], true
+}
+
+// runningContainers returns every running container whose image starts with image and that publishes its
+// private port. A container that does not publish the port cannot be reached, so it is left out.
+func runningContainers(ctx context.Context, image string) ([]runningContainer, error) {
+	out, err := docker(ctx, nil, "ps", "--format", "{{.ID}} {{.Image}}")
+	if err != nil {
+		return nil, err
+	}
+	var found []runningContainer
+	for _, line := range strings.Split(out, "\n") {
+		id, runningImage, ok := strings.Cut(strings.TrimSpace(line), " ")
+		if !ok || !strings.HasPrefix(runningImage, image) {
+			continue
+		}
+		if url, err := publishedURL(ctx, id); err == nil {
+			found = append(found, runningContainer{id: id, url: url})
+		}
+	}
+	return found, nil
 }
 
 // findRunning returns the first running container whose image starts with image.
