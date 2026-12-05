@@ -151,7 +151,9 @@ func (s *Stack) run(ctx context.Context, name, image, alias, publish string, env
 		procEnv = append(procEnv, key+"="+value)
 	}
 	args = append(args, image)
-	out, err := dockerWithEnv(ctx, procEnv, args...)
+	// Only stdout is the container ID. Docker writes progress such as "Unable to find image ... locally"
+	// to stderr, which must not be taken for the ID.
+	out, err := dockerStdout(ctx, procEnv, args...)
 	if err != nil {
 		return "", err
 	}
@@ -208,6 +210,21 @@ func docker(ctx context.Context, args ...string) (string, error) {
 	return dockerWithEnv(ctx, nil, args...)
 }
 
+// dockerStdout runs docker and returns only its standard output. Its standard error is reported on failure.
+func dockerStdout(ctx context.Context, env []string, args ...string) (string, error) {
+	cmd := exec.CommandContext(ctx, "docker", args...)
+	cmd.Env = env
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		return stdout.String(), fmt.Errorf("docker %s failed: %w: %s", args[0], err, stderr.String())
+	}
+	return stdout.String(), nil
+}
+
+// dockerWithEnv runs docker and returns its output, with standard error merged in. Container logs are read
+// this way, because a container writes its log to standard error as well.
 func dockerWithEnv(ctx context.Context, env []string, args ...string) (string, error) {
 	cmd := exec.CommandContext(ctx, "docker", args...)
 	cmd.Env = env
