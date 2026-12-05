@@ -21,8 +21,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GO_VERSION: '1.26.10'
-  STATICCHECK: 'honnef.co/go/tools/cmd/staticcheck@v0.8.2'
+  GO_VERSION: '1.25.x'
+  STATICCHECK: 'honnef.co/go/tools/cmd/staticcheck@v0.7.0'
 
 jobs:
   modules:
