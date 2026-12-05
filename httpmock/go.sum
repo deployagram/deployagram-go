@@ -1,9 +1,9 @@
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/deployagram/deployagram-go/api v0.1.0 h1:+LjUFUMMXRpr3HEYgCWP96D75TvD/PNIdFfAWQwmgEQ=
-github.com/deployagram/deployagram-go/api v0.1.0/go.mod h1:FUTvWcHiWMR/YQVCI2uf0Ikqm8NhKOSaiJSfOWuF66w=
-github.com/deployagram/deployagram-go/logger-client v0.1.0 h1:uVf7Opik9mAK4FadY7rY7PSUyQEHKqy0LsKrKdvtTt4=
-github.com/deployagram/deployagram-go/logger-client v0.1.0/go.mod h1:9B+4XoXKRjhXJqdDe4xJfQmO+/F/3BxRMWVFANkIiVc=
+github.com/deployagram/deployagram-go/api v0.1.1 h1:tkq5Q6iHU4zmSOK0QTyqynKqeK39oeC0jJoklsZ0Orw=
+github.com/deployagram/deployagram-go/api v0.1.1/go.mod h1:+4GiZQUVTdgxs2I3MAbHAMSpJtVmmmaMA1Ah/v5JJ1w=
+github.com/deployagram/deployagram-go/logger-client v0.1.1 h1:kxITrysGe2r7YqjBGNC/zl54V9s2q7F8SD20b4zd5sA=
+github.com/deployagram/deployagram-go/logger-client v0.1.1/go.mod h1:p5bPLrm09nDtTId2iOKvzWvotsKibBBQv9TiqW1SKS4=
 github.com/jarcoal/httpmock v1.4.2 h1:dKwiP/9zITCPfBLsDn3kchbSOu16JrnxtVEmL0fPRcI=
 github.com/jarcoal/httpmock v1.4.2/go.mod h1:ftW1xULwo+j0R0JJkJIIi7UKigZUXCLLanykgjwBXL0=
 github.com/maxatome/go-testdeep v1.14.0 h1:rRlLv1+kI8eOI3OaBXZwb3O7xY3exRzdW5QyX48g9wI=
