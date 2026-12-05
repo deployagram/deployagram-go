@@ -24,7 +24,7 @@ tagged on its own (for example `logger-client/v0.1.0`). The packages mirror the 
 
 ## Build and test
 
-Go 1.26 or later. The modules are joined by `go.work`:
+Go 1.25 or later. The modules are joined by `go.work`:
 
 ```bash
 for m in api logger-client core environment gotest ginkgo httpmock kafka-stack kafka-franzgo kafka-kafkago; do
