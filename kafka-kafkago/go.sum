@@ -1,9 +1,9 @@
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/deployagram/deployagram-go/api v0.1.0 h1:+LjUFUMMXRpr3HEYgCWP96D75TvD/PNIdFfAWQwmgEQ=
-github.com/deployagram/deployagram-go/api v0.1.0/go.mod h1:FUTvWcHiWMR/YQVCI2uf0Ikqm8NhKOSaiJSfOWuF66w=
-github.com/deployagram/deployagram-go/logger-client v0.1.0 h1:uVf7Opik9mAK4FadY7rY7PSUyQEHKqy0LsKrKdvtTt4=
-github.com/deployagram/deployagram-go/logger-client v0.1.0/go.mod h1:9B+4XoXKRjhXJqdDe4xJfQmO+/F/3BxRMWVFANkIiVc=
+github.com/deployagram/deployagram-go/api v0.1.1 h1:tkq5Q6iHU4zmSOK0QTyqynKqeK39oeC0jJoklsZ0Orw=
+github.com/deployagram/deployagram-go/api v0.1.1/go.mod h1:+4GiZQUVTdgxs2I3MAbHAMSpJtVmmmaMA1Ah/v5JJ1w=
+github.com/deployagram/deployagram-go/logger-client v0.1.1 h1:kxITrysGe2r7YqjBGNC/zl54V9s2q7F8SD20b4zd5sA=
+github.com/deployagram/deployagram-go/logger-client v0.1.1/go.mod h1:p5bPLrm09nDtTId2iOKvzWvotsKibBBQv9TiqW1SKS4=
 github.com/klauspost/compress v1.15.9 h1:wKRjX6JRtDdrE9qwa4b/Cip7ACOshUI4smpCQanqjSY=
 github.com/klauspost/compress v1.15.9/go.mod h1:PhcZ0MbTNciWF3rruxRgKxI5NkcHHrHUDtV4Yw2GlzU=
 github.com/pierrec/lz4/v4 v4.1.15 h1:MO0/ucJhngq7299dKLwIMtgTfbkoSPF6AoMYDd8Q4q0=
