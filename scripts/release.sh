@@ -34,7 +34,12 @@ for m in "$@"; do
   subjects=$(git log --format=%s "$last..HEAD" -- "$m")
   bodies=$(git log --format=%B "$last..HEAD" -- "$m")
   if grep -Eq '^[a-z]+(\([^)]*\))?!:' <<< "$subjects" || grep -q '^BREAKING CHANGE:' <<< "$bodies"; then
-    major=$((major + 1)); minor=0; patch=0
+    # While the major version is 0, a breaking change bumps the minor version, as the 0.x rules allow.
+    if [ "$major" -eq 0 ]; then
+      minor=$((minor + 1)); patch=0
+    else
+      major=$((major + 1)); minor=0; patch=0
+    fi
   elif grep -Eq '^feat(\([^)]*\))?:' <<< "$subjects"; then
     minor=$((minor + 1)); patch=0
   else
