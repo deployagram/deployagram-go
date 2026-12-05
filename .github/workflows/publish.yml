@@ -38,7 +38,7 @@ jobs:
 
       - id: list
         name: List the modules in go.work
-        run: echo "matrix=$(go work edit -json | jq -c '[.Use[].Path | ltrimstr("./")]')" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(go work edit -json | jq -c '[.Use[].DiskPath | ltrimstr("./")]')" >> "$GITHUB_OUTPUT"
 
   check:
     needs: modules
@@ -103,4 +103,4 @@ jobs:
       - name: Tag, release and warm the Go module proxy
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/release.sh $(go work edit -json | jq -r '.Use[].Path | ltrimstr("./")')
+        run: scripts/release.sh $(go work edit -json | jq -r '.Use[].DiskPath | ltrimstr("./")')
